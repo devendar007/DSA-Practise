@@ -1,0 +1,19 @@
+class Solution {
+    public void helper(int idx,int nums[],List<List<Integer>> ans,List<Integer> ds){
+        if(idx==nums.length){
+            ans.add(new ArrayList<>(ds));
+            return;
+        }
+     //pick
+     ds.add(nums[idx]);
+     helper(idx+1,nums,ans,ds);
+     ds.remove(ds.size()-1);
+     //not pick
+     helper(idx+1,nums,ans,ds);
+    }
+    public List<List<Integer>> subsets(int[] nums) {
+        List<List<Integer>> ans=new ArrayList<>();
+        helper(0,nums,ans,new ArrayList<>());
+        return ans;
+    }
+}
